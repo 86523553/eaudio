@@ -1,0 +1,26 @@
+﻿miniaudio 音频支持库 v1.0.1
+================================================================
+本包为【静态版】支持库（静态编译用，需要 fne + 静态库 两个文件）
+
+一、安装
+  1. 关闭易语言
+  2. eaudio.fne          复制到  易语言安装目录\lib\
+     eaudio_static.lib   复制到  易语言安装目录\static_lib\
+     （本机 J:\e\lib\  与  J:\e\static_lib\）
+  3. 重新打开易语言 → 工具 → 支持库配置 → 勾选
+     「miniaudio 音频支持库」→ 确定
+
+二、静态编译
+  编译时勾选「静态编译」即可，产物不再需要 eaudio.fne。
+
+三、静态编译兼容性
+  本版静态库同时兼容以下静态链接环境：
+      VC98 (VC6) / VC2017 / VC2019 / VC2022 / VC2026
+  做法：/GS- /DNDEBUG 去掉 GS 与 assert 依赖；把 fopen_s / vsnprintf /
+  _controlfp_s / _byteswap_* 换成本地实现；并入现代 libcmt 的 ftol3.obj
+  补齐 VC6 缺的 __ftol3 系列浮点辅助函数。
+  注意：静态库里的日志格式化用自带实现（不影响音频功能）。
+
+四、文件信息
+  eaudio.fne            958,976 字节   MD5 ae7317b5ddcd84c50fbe738950e07012
+  eaudio_static.lib     1,078,502 字节   MD5 f39c2566d69702273b2d8a23b0fe75d3

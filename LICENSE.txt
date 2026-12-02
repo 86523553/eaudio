@@ -1,0 +1,22 @@
+miniaudio 音频支持库 v1.0.1 —— 授权说明
+================================================================
+
+一、vendor/miniaudio.h
+    作者 David Reid (mackron)，公共领域（Unlicense）/ MIT-0 双授权。
+    原文见 miniaudio.h 文件头。
+
+二、src/elib/lib2.h、src/elib/lang.h
+    易语言支持库开发 SDK 头文件，版权归
+    大连大有吴涛易语言软件开发有限公司所有，
+    仅作为编译本支持库所需的头文件随源码附带，
+    不在本项目授权范围内，请勿单独再分发。
+
+三、其余代码（eaudio.cpp / eaudio.h / eaudio.def / eaudio_vc6compat.h /
+    crt/isa_inverted.cpp 等）
+    公共领域 / MIT-0，可商用、可修改、可闭源再分发，无需署名。
+
+四、src/crt/ftol3.obj
+    取自 Microsoft MSVC 运行库 libcmt.lib 的 ftol3.obj（x86 汇编实现），
+    仅为让静态库能在 VC6 运行时下链接而随包附带，符号名已改为
+    __ea_isa_invrt 以避开重复定义。若你的工具链环境不允许分发该目标文件，
+    删除它并在 build.bat 中去掉对应引用即可（此时静态库只能用于新版链接器）。
